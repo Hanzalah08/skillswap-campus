@@ -124,7 +124,7 @@ router.post('/register', async (req, res) => {
     }
 
     const registration = normalizeRegistration(regNo);
-    if (await User.findOne({ regNo: registrationPattern(registration) }).select('_id')) {
+    if (await User.findOne({ department, regNo: registrationPattern(registration) }).select('_id')) {
       res.status(409).json({ error: registrationConflict });
       return;
     }

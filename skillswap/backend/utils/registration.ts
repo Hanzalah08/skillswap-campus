@@ -1,6 +1,6 @@
 import { escapeRegex } from './sanitize.ts';
 
-export const registrationConflict = 'This registration number is already in use. Check your number or contact support.';
+export const registrationConflict = 'This registration number is already in use in this department.';
 
 export function normalizeRegistration(value: string) {
   const clean = value.trim().toUpperCase().replace(/\s+/g, '');

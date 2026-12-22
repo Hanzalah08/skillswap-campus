@@ -578,6 +578,9 @@ export default function AuthPage() {
         msg.toLowerCase().includes('social sign-in');
 
       setShowResetAction(mode === 'login' && requiresReset);
+      if (mode === 'register' && msg.toLowerCase().includes('registration number is already in use')) {
+        setRegistrationErrors((current) => ({ ...current, regNo: msg }));
+      }
       setErrorMsg(msg);
       showToast(msg, 'error');
     } finally {

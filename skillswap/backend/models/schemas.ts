@@ -27,7 +27,10 @@ const userSchema = new Schema(
   { timestamps: true }
 );
 // Legacy duplicates remain editable. Enforce uniqueness for new and corrected registrations.
-userSchema.index({ regNo: 1 }, { unique: true, partialFilterExpression: { registrationClaimed: true } });
+userSchema.index(
+  { department: 1, regNo: 1 },
+  { unique: true, partialFilterExpression: { registrationClaimed: true } }
+);
 userSchema.index({ name: 'text', department: 'text', regNo: 'text' });
 
 const skillSchema = new Schema(

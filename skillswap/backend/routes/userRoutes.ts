@@ -263,7 +263,9 @@ router.put('/me', requireAuth, async (req: AuthenticatedRequest, res) => {
           res.status(400).json({ error: 'Registration number is required.' });
           return;
         }
-        if (await User.findOne({ regNo: registrationPattern(regNo), _id: { $ne: req.user!.userId } }).select('_id')) {
+        const currentUser = await User.findById(req.user!.userId).select('department');
+        const department = String(updates.department ?? currentUser?.department ?? '');
+        if (await User.findOne({ department, regNo: registrationPattern(regNo), _id: { $ne: req.user!.userId } }).select('_id')) {
           res.status(409).json({ error: registrationConflict });
           return;
         }
@@ -467,7 +469,7 @@ async function buildProfileResponse(profile: {
   return {
     user: normalizeUserFields(profile),
     registrationConflict: viewerId === profileId && Boolean(profile.regNo) &&
-      Boolean(await User.findOne({ regNo: registrationPattern(profile.regNo!), _id: { $ne: profileId } }).select('_id')),
+      Boolean(await User.findOne({ department: profile.department, regNo: registrationPattern(profile.regNo!), _id: { $ne: profileId } }).select('_id')),
     skills: skills.map(presentSkill),
     reviews,
     completedSwapsCount: completedCount,

@@ -127,6 +127,7 @@ export function CallProvider({ children }: { children: React.ReactNode }) {
   const [cameraOff, setCameraOff] = useState(false);
   const [opening, setOpening] = useState(false);
   const [mediaError, setMediaError] = useState('');
+  const [audioPlaybackBlocked, setAudioPlaybackBlocked] = useState(false);
   const attempt = useRef(0);
   const [elapsed, setElapsed] = useState(0);
 
@@ -147,6 +148,7 @@ export function CallProvider({ children }: { children: React.ReactNode }) {
     attempt.current++;
     setOpening(false);
     setMediaError('');
+    setAudioPlaybackBlocked(false);
     if (pcRef.current) {
       pcRef.current.onicecandidate = null;
       pcRef.current.ontrack = null;
@@ -218,6 +220,11 @@ export function CallProvider({ children }: { children: React.ReactNode }) {
         }
         if (remoteAudioRef.current) {
           remoteAudioRef.current.srcObject = remoteStream;
+          void remoteAudioRef.current.play().then(() => {
+            setAudioPlaybackBlocked(false);
+          }).catch(() => {
+            setAudioPlaybackBlocked(true);
+          });
         }
       };
 
@@ -242,6 +249,17 @@ export function CallProvider({ children }: { children: React.ReactNode }) {
     },
     [socket, cleanupCall, showToast]
   );
+
+  const enableRemoteAudio = () => {
+    const audio = remoteAudioRef.current;
+    if (!audio) return;
+    void audio.play().then(() => {
+      setAudioPlaybackBlocked(false);
+      setMediaError('');
+    }).catch(() => {
+      setMediaError('Could not play incoming audio. Check this tab’s sound and browser permissions.');
+    });
+  };
 
   const startCall = async (partner: User, type: CallType) => {
     if (!socket?.connected) {
@@ -530,6 +548,12 @@ export function CallProvider({ children }: { children: React.ReactNode }) {
 
               {mediaError && (
                 <p role="alert" className="bg-[var(--accent-soft)] px-5 py-3 text-center text-sm text-[var(--text-primary)]">{mediaError}</p>
+              )}
+              {audioPlaybackBlocked && (
+                <div className="bg-[var(--accent-soft)] px-5 py-3 text-center text-sm text-[var(--text-primary)]">
+                  <p>Browser blocked incoming audio playback.</p>
+                  <Button className="mt-2" onClick={enableRemoteAudio}>Enable audio</Button>
+                </div>
               )}
 
               {/* Call Controls Bar */}
