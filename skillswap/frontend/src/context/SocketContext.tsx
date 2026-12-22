@@ -84,9 +84,20 @@ export function SocketProvider({ children }: { children: React.ReactNode }) {
     refreshUnreadSummary();
 
     const s = io(window.location.origin, {
-      auth: { token },
-      transports: ['websocket', 'polling'],
-    });
+  path: '/socket.io',
+  auth: { token },
+  transports: ['polling', 'websocket'],
+  reconnection: true,
+  reconnectionAttempts: Infinity,
+  reconnectionDelay: 1000,
+  reconnectionDelayMax: 5000,
+  timeout: 20000,
+});
+
+s.on('connect_error', (error) => {
+  console.error('Socket connection error:', error.message);
+  setConnected(false);
+});
 
     s.on('connect', () => setConnected(true));
     s.on('disconnect', () => setConnected(false));
