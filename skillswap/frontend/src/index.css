@@ -1,0 +1,410 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *):not(:where(.auth-card, .auth-card *)));
+
+:root {
+  --bg-canvas: #f8faff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --border-hairline: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent-primary: #6950d9;
+  --accent-primary-hover: #583ec7;
+  --accent-secondary: #06b6d4;
+  --accent-soft: rgba(105, 80, 217, 0.08);
+  --accent-foreground: #ffffff;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.dark {
+  --bg-canvas: #080b14;
+  --bg-surface: #111626;
+  --bg-subtle: #181f35;
+  --border-hairline: #232c46;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-primary: #836dff;
+  --accent-primary-hover: #6950d9;
+  --accent-secondary: #22d3ee;
+  --accent-soft: rgba(131, 109, 255, 0.16);
+  --accent-foreground: #ffffff;
+}
+
+html[data-theme='margalla-mist'] {
+  color-scheme: light;
+  --bg-canvas: #f0f7f5;
+  --bg-surface: #fcfefd;
+  --bg-subtle: #e5f0ed;
+  --border-hairline: #cbdcd7;
+  --text-primary: #1d302d;
+  --text-secondary: #405a54;
+  --text-muted: #657c76;
+  --accent-primary: #237367;
+  --accent-primary-hover: #21645d;
+  --accent-secondary: #79b8a9;
+  --accent-soft: rgba(42, 129, 116, 0.1);
+}
+
+html[data-theme='institutional-blue'] {
+  color-scheme: light;
+  --bg-canvas: #f2f6fb;
+  --bg-surface: #ffffff;
+  --bg-subtle: #e6edf7;
+  --border-hairline: #cbd8e8;
+  --text-primary: #172a43;
+  --text-secondary: #425975;
+  --text-muted: #667b95;
+  --accent-primary: #244f87;
+  --accent-primary-hover: #1d3d69;
+  --accent-secondary: #6fa5d7;
+  --accent-soft: rgba(36, 79, 135, 0.1);
+}
+
+html[data-theme='ivory-press'] {
+  color-scheme: light;
+  --bg-canvas: #faf7f0;
+  --bg-surface: #fffdf8;
+  --bg-subtle: #f1ebdd;
+  --border-hairline: #e1d3b7;
+  --text-primary: #352a27;
+  --text-secondary: #62534b;
+  --text-muted: #84766c;
+  --accent-primary: #803a3a;
+  --accent-primary-hover: #642d2d;
+  --accent-secondary: #c4955c;
+  --accent-soft: rgba(128, 58, 58, 0.1);
+}
+
+html[data-theme='sage-calm'] {
+  color-scheme: light;
+  --bg-canvas: #f4f7f1;
+  --bg-surface: #fcfefa;
+  --bg-subtle: #e9efe3;
+  --border-hairline: #d2ddca;
+  --text-primary: #28372a;
+  --text-secondary: #4b5e4d;
+  --text-muted: #728071;
+  --accent-primary: #557a57;
+  --accent-primary-hover: #3f6141;
+  --accent-secondary: #a7b995;
+  --accent-soft: rgba(85, 122, 87, 0.1);
+}
+
+html[data-theme='indigo-night'] {
+  color-scheme: dark;
+  --bg-canvas: #141327;
+  --bg-surface: #1d1b36;
+  --bg-subtle: #282644;
+  --border-hairline: #3d3a5c;
+  --text-primary: #f2f0ff;
+  --text-secondary: #c6c1ef;
+  --text-muted: #9c97c4;
+  --accent-primary: #8e85e8;
+  --accent-primary-hover: #a19aef;
+  --brand-ink: #b6afff;
+  --accent-secondary: #74c8d2;
+  --accent-soft: rgba(142, 133, 232, 0.16);
+  --accent-foreground: #17152a;
+}
+
+html[data-theme='graphite'] {
+  color-scheme: dark;
+  --bg-canvas: #191a1d;
+  --bg-surface: #222428;
+  --bg-subtle: #2e3034;
+  --border-hairline: #414349;
+  --text-primary: #f5f2ea;
+  --text-secondary: #c9c4b7;
+  --text-muted: #9a958a;
+  --accent-primary: #e0a33b;
+  --accent-primary-hover: #c78725;
+  --accent-secondary: #f0c46e;
+  --accent-soft: rgba(224, 163, 59, 0.15);
+  --accent-foreground: #21180b;
+}
+
+html[data-theme='ember-light'] {
+  color-scheme: light;
+  --bg-canvas: #fffaf6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #fff1e6;
+  --border-hairline: #eadbd0;
+  --text-primary: #171310;
+  --text-secondary: #51463e;
+  --text-muted: #746459;
+  --brand-ink: #a43b06;
+  --color-slate-50: var(--bg-canvas);
+  --color-slate-100: #f8efe8;
+  --color-slate-200: var(--border-hairline);
+  --color-slate-300: #d6c7bc;
+  --color-slate-400: #98887d;
+  --color-slate-500: var(--text-muted);
+  --color-slate-600: var(--text-secondary);
+  --color-slate-700: #40372f;
+  --color-slate-800: #29221d;
+  --color-slate-900: var(--text-primary);
+  --color-slate-950: #090807;
+}
+
+html[data-theme='ember'] {
+  color-scheme: dark;
+  --bg-canvas: #050505;
+  --bg-surface: #11100f;
+  --bg-subtle: #201b18;
+  --border-hairline: #39312c;
+  --text-primary: #fff8f2;
+  --text-secondary: #d9cec6;
+  --text-muted: #b3a59a;
+  --brand-ink: #ff914b;
+  --panel-base: #090909;
+  --panel-surface: var(--bg-surface);
+  --panel-raised: var(--bg-subtle);
+
+  --color-slate-50: #fffaf6;
+  --color-slate-100: #faf6f3;
+  --color-slate-200: #eee6df;
+  --color-slate-300: var(--text-secondary);
+  --color-slate-400: var(--text-muted);
+  --color-slate-500: #998c82;
+  --color-slate-600: #675b54;
+  --color-slate-700: var(--border-hairline);
+  --color-slate-800: var(--bg-subtle);
+  --color-slate-900: var(--bg-surface);
+  --color-slate-950: var(--bg-canvas);
+}
+
+html[data-theme='ember'],
+html[data-theme='ember-light'] {
+  --accent-primary: #b64208;
+  --accent-primary-hover: #983304;
+  --accent-secondary: #ed681a;
+  --accent-soft: rgb(230 86 10 / 13%);
+  --accent-foreground: #ffffff;
+  --brand-fill: var(--accent-primary);
+  --logo-glow: rgb(221 79 8 / 60%);
+
+  /* Keep the existing utility shades in the orange palette. */
+  --color-blue-300: var(--color-orange-300);
+  --color-blue-400: var(--color-orange-400);
+  --color-blue-500: #db580c;
+  --color-cyan-100: var(--color-orange-100);
+  --color-cyan-200: var(--color-orange-200);
+  --color-cyan-900: var(--color-orange-900);
+  --color-cyan-950: var(--color-orange-950);
+  --color-fuchsia-300: var(--color-orange-300);
+  --color-fuchsia-700: var(--color-orange-700);
+  --color-fuchsia-950: var(--color-orange-950);
+  --color-indigo-800: var(--color-orange-800);
+  --color-indigo-900: var(--color-orange-900);
+  --color-indigo-950: var(--color-orange-950);
+  --color-purple-950: var(--color-orange-950);
+  --color-sky-500: #db580c;
+  --color-teal-500: #db580c;
+  --color-teal-900: var(--color-orange-900);
+  --color-violet-100: var(--color-orange-100);
+  --color-violet-200: var(--color-orange-200);
+  --color-violet-950: var(--color-orange-950);
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono, .tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Keep the background quieter than the content. */
+.campus-backdrop {
+  background-image:
+    radial-gradient(ellipse at 10% 0%, color-mix(in srgb, var(--accent-primary) 8%, transparent), transparent 34rem),
+    radial-gradient(ellipse at 95% 15%, color-mix(in srgb, var(--accent-secondary) 6%, transparent), transparent 36rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@keyframes meshDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -16px, 0) scale(1.05);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-mesh-slow {
+  animation: meshDrift 14s ease-in-out infinite;
+}
+
+.animate-gradient-flow {
+  background-size: 200% 200%;
+  animation: gradientShift 9s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mesh-slow,
+  .animate-gradient-flow {
+    animation: none;
+  }
+}
+
+#root {
+  isolation: isolate;
+}
+
+.honeycomb {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  mask: url("./assets/honeycomb.svg") repeat;
+  opacity: .76;
+  --grid-color: var(--accent-primary);
+  --glow-center: var(--accent-primary);
+  --glow-edge: color-mix(in srgb, var(--accent-secondary) 65%, transparent);
+  background: color-mix(in srgb, var(--grid-color) 5%, transparent);
+}
+
+.dark .honeycomb {
+  --grid-color: var(--accent-secondary);
+  --glow-center: color-mix(in srgb, var(--accent-secondary) 75%, white);
+  --glow-edge: color-mix(in srgb, var(--accent-primary) 85%, transparent);
+}
+
+.honeycomb-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+
+  transition: opacity 240ms ease-out;
+  background: radial-gradient(circle closest-side, var(--glow-center), var(--glow-edge) 40%, transparent 100%)
+    no-repeat 0 0 / 360px 360px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .honeycomb-glow { display: none; }
+}
+
+.landing-header {
+  --wordmark: var(--brand-ink, var(--accent-primary));
+  background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 6%);
+}
+
+.landing-header ~ section[id] {
+  scroll-margin-top: 7.5rem;
+}
+
+@media (min-width: 48rem) {
+  .landing-header ~ section[id] { scroll-margin-top: 5rem; }
+}
+
+:root {
+  --brand-ink: var(--accent-primary);
+  --brand-fill: var(--accent-primary);
+  --panel-base: var(--bg-canvas);
+  --panel-surface: var(--bg-surface);
+  --panel-raised: var(--bg-subtle);
+  --edge-glow: color-mix(in srgb, var(--accent-secondary) 36%, transparent);
+}
+
+html.dark {
+  --brand-fill: color-mix(in srgb, var(--accent-primary) 62%, black);
+}
+
+
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand-ink);
+  outline-offset: 3px;
+}
+
+:where(main) h1 {
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+:where(main) :is(h2,h3,p) {
+  overflow-wrap: anywhere;
+}
+
+/* Existing accent utilities follow the active palette. Semantic status colors stay distinct. */
+html[data-theme] {
+  --color-indigo-50: var(--bg-subtle);
+  --color-cyan-50: var(--bg-subtle);
+  --color-violet-50: var(--bg-subtle);
+  --color-fuchsia-50: var(--bg-subtle);
+  --color-indigo-100: color-mix(in srgb, var(--accent-primary) 12%, white);
+  --color-indigo-200: color-mix(in srgb, var(--accent-primary) 25%, white);
+  --color-indigo-400: var(--brand-ink);
+  --color-indigo-500: var(--accent-primary);
+  --color-indigo-600: var(--brand-fill);
+  --color-indigo-700: var(--accent-primary-hover);
+  --color-violet-300: color-mix(in srgb, var(--brand-ink) 75%, white);
+  --color-violet-400: var(--brand-ink);
+  --color-violet-500: var(--accent-primary);
+  --color-violet-600: var(--brand-fill);
+  --color-fuchsia-400: var(--brand-ink);
+  --color-fuchsia-500: var(--accent-primary);
+  --color-fuchsia-600: var(--brand-fill);
+  --color-cyan-300: color-mix(in srgb, var(--accent-secondary) 70%, white);
+  --color-cyan-400: var(--accent-secondary);
+  --color-cyan-500: color-mix(in srgb, var(--brand-fill) 85%, var(--accent-secondary));
+  --color-cyan-600: var(--brand-fill);
+  --color-cyan-700: var(--accent-primary-hover);
+}
+
+html.dark {
+  --color-slate-950: var(--bg-canvas);
+  --color-slate-900: var(--bg-surface);
+  --color-slate-800: var(--bg-subtle);
+  --color-slate-700: var(--border-hairline);
+  --color-slate-400: var(--text-muted);
+  --color-slate-300: var(--text-secondary);
+}
+
+html[data-theme]:not(.dark) {
+  --color-slate-50: var(--bg-canvas);
+  --color-slate-100: var(--bg-subtle);
+  --color-slate-200: var(--border-hairline);
+  --color-slate-600: var(--text-secondary);
+  --color-slate-900: var(--text-primary);
+}

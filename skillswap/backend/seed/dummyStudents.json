@@ -1,0 +1,40 @@
+{
+  "students": [
+    {
+      "name": "Demo Student One",
+      "email": "demo.student.one@example.test",
+      "regNo": "DEMO-SE-001",
+      "department": "Software Engineering",
+      "semester": 4,
+      "bio": "Seeded demo peer for testing campus skill exchanges.",
+      "canTeach": ["JavaScript", "React"],
+      "wantsToLearn": ["UI/UX Design", "MongoDB"],
+      "rating": 0,
+      "reviewCount": 0
+    },
+    {
+      "name": "Demo Student Two",
+      "email": "demo.student.two@example.test",
+      "regNo": "DEMO-CS-002",
+      "department": "Computer Science",
+      "semester": 6,
+      "bio": "Seeded demo peer for testing profiles, chats, and swap requests.",
+      "canTeach": ["UI/UX Design", "Figma"],
+      "wantsToLearn": ["JavaScript", "Python"],
+      "rating": 0,
+      "reviewCount": 0
+    },
+    {
+      "name": "Demo Student Three",
+      "email": "demo.student.three@example.test",
+      "regNo": "DEMO-AI-003",
+      "department": "Artificial Intelligence",
+      "semester": 5,
+      "bio": "Seeded demo peer for testing cross-department matches.",
+      "canTeach": ["Python", "Machine Learning"],
+      "wantsToLearn": ["React", "Figma"],
+      "rating": 0,
+      "reviewCount": 0
+    }
+  ]
+}

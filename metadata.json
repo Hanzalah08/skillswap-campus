@@ -1,0 +1,8 @@
+{
+  "name": "SkillSwap",
+  "description": "Peer-to-peer student skill exchange platform for COMSATS University Islamabad, Wah Campus with smart matching, real-time chat, 24-hour campus stories, reviews, and AI learning studio.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

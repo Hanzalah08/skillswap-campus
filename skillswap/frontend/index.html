@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var d = Object.getOwnPropertyDescriptor(window, 'fetch');
+          if (d && d.configurable && d.get && !d.set) {
+            Object.defineProperty(window, 'fetch', {
+              configurable: true,
+              enumerable: d.enumerable,
+              get: d.get,
+              set: function () {},
+            });
+          }
+        } catch (_) {}
+        window.addEventListener(
+          'error',
+          function (e) {
+            if (e && e.filename && e.filename.indexOf('chrome-extension://') === 0) {
+              e.stopImmediatePropagation();
+              e.preventDefault();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/src/assets/favicon.svg" />
+    <title>SkillSwap — Peer-to-Peer Skill Exchange | COMSATS Wah</title>
+    <meta
+      name="description"
+      content="Peer-to-peer student skill exchange platform for COMSATS University Islamabad, Wah Campus. Teach what you know, learn what you want, match with peers, and grow together."
+    />
+    <meta property="og:title" content="SkillSwap — Peer-to-Peer Skill Exchange | COMSATS Wah" />
+    <meta
+      property="og:description"
+      content="Peer-to-peer student skill exchange platform for COMSATS University Islamabad, Wah Campus. Teach what you know, learn what you want, match with peers, and grow together."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
