@@ -64,7 +64,9 @@ export function StoryBar({
         throw new Error('The server returned stories that could not be displayed.');
       }
       setStories(
-        visibleStories
+        [...visibleStories].sort(
+          (a, b) => new Date(String(b.createdAt)).getTime() - new Date(String(a.createdAt)).getTime()
+        )
       );
       setLoadError(null);
     } catch (err) {
@@ -94,18 +96,10 @@ export function StoryBar({
     };
   }, [socket, loadStories]);
 
-  const friendSet = new Set(friendIds || []);
-  const orderedStories =
-    friendIds && friendIds.length > 0
-      ? [...stories].sort((a, b) => {
-          const aIsSelfOrFriend =
-            String(a.author?._id) === user?._id || friendSet.has(String(a.author?._id));
-          const bIsSelfOrFriend =
-            String(b.author?._id) === user?._id || friendSet.has(String(b.author?._id));
-          if (aIsSelfOrFriend !== bIsSelfOrFriend) return aIsSelfOrFriend ? -1 : 1;
-          return 0;
-        })
-      : stories;
+  // Show older stories first and the newest story last in the viewer sequence.
+  const orderedStories = [...stories].sort(
+    (a, b) => new Date(String(a.createdAt)).getTime() - new Date(String(b.createdAt)).getTime()
+  );
 
   const ownerRings: Array<{ story: Story; index: number; hasUnseen: boolean }> = [];
   const ringIndexByOwner = new Map<string, number>();
@@ -210,7 +204,9 @@ export function StoryBar({
       await loadStories();
       setStories((prev) => {
         if (prev.some((s) => s._id === postedStory._id)) return prev;
-        return [{ ...postedStory, hasViewed: true, viewCount: 0 }, ...prev];
+        return [...prev, { ...postedStory, hasViewed: true, viewCount: 0 }].sort(
+          (a, b) => new Date(String(b.createdAt)).getTime() - new Date(String(a.createdAt)).getTime()
+        );
       });
       showToast('Story shared with your friends for 24 hours!', 'success');
       setComposeOpen(false);
@@ -569,12 +565,7 @@ export function StoryBar({
                     <Eye className="h-3.5 w-3.5" />
                     {activeStory.viewCount ?? 0} views
                   </button>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 font-mono">
-                    <Eye className="h-3.5 w-3.5" />
-                    {activeStory.viewCount ?? 0} views
-                  </span>
-                )}
+                ) : null}
                 <div className="flex items-center gap-2">
                   <button
                     type="button"

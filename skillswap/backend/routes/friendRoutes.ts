@@ -141,7 +141,7 @@ router.patch('/:id/status', requireAuth, async (req: AuthenticatedRequest, res) 
     const updated = await FriendRequest.findByIdAndUpdate(
       String(existing._id),
       { status: nextStatus },
-      { new: true }
+      { returnDocument: 'after' }
     )
       .populate('sender', 'name avatarUrl department regNo semester avgRating isOnline')
       .populate('receiver', 'name avatarUrl department regNo semester avgRating isOnline');

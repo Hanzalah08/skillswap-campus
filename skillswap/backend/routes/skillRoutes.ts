@@ -203,7 +203,7 @@ router.put('/:id', requireAuth, async (req: AuthenticatedRequest, res) => {
       }
     }
 
-    const updated = await Skill.findByIdAndUpdate(String(req.params.id), updates, { new: true }).populate(
+    const updated = await Skill.findByIdAndUpdate(String(req.params.id), updates, { returnDocument: 'after' }).populate(
       'owner',
       'name avatarUrl department regNo semester avgRating isOnline'
     );

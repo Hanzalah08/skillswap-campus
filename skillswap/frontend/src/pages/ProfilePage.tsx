@@ -457,12 +457,6 @@ export default function ProfilePage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        {isOwnProfile && registrationConflict && (
-          <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm">
-            <p>This registration number appears on another account. Check it against your student ID. If it is correct, contact your administrator.</p>
-            <Button variant="outline" onClick={openEditModal}>Check registration number</Button>
-          </div>
-        )}
         {/* Profile Header Card */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}

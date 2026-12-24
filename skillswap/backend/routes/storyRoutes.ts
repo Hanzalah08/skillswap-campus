@@ -155,7 +155,7 @@ router.post('/:id/view', requireAuth, async (req: AuthenticatedRequest, res) => 
       const updated = await Story.findByIdAndUpdate(
         String(req.params.id),
         { $addToSet: { viewers: userId } },
-        { new: true }
+        { returnDocument: 'after' }
       );
       if (!updated) {
         res.status(404).json({ error: 'Story not found or expired.' });

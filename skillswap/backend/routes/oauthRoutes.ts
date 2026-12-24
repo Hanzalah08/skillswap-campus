@@ -345,7 +345,7 @@ oauthCallbackRouter.get(
               oauthId: profile.oauthId,
               ...(profile.avatarUrl && !user.avatarUrl ? { avatarUrl: profile.avatarUrl } : {}),
             },
-            { new: true }
+            { returnDocument: 'after' }
           );
         }
       }
@@ -375,7 +375,7 @@ oauthCallbackRouter.get(
         user = await User.findByIdAndUpdate(
           String(user._id),
           { isOnline: true, lastSeen: new Date() },
-          { new: true }
+          { returnDocument: 'after' }
         );
       }
 

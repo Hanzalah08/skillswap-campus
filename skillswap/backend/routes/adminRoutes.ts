@@ -137,7 +137,7 @@ router.patch('/users/:id/block', async (req: AuthenticatedRequest, res) => {
     const updated = await User.findByIdAndUpdate(
       targetId,
       { isBlocked: !user.isBlocked, isOnline: false },
-      { new: true }
+      { returnDocument: 'after' }
     ).select('-passwordHash');
     res.json({ user: updated });
   } catch (err) {
@@ -188,7 +188,7 @@ router.patch('/reports/:id', async (req, res) => {
     const updated = await Report.findByIdAndUpdate(
       String(req.params.id),
       { status },
-      { new: true }
+      { returnDocument: 'after' }
     )
       .populate('reporter', 'name email regNo')
       .populate('targetUser', 'name email regNo isBlocked')

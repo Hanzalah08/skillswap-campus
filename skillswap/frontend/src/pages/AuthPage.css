@@ -16,10 +16,15 @@
 .auth-scene {
   z-index: -1;
   color: #141414;
+  overflow: hidden;
 }
 
 .auth-scene img {
-  width: 63%;
+  display: block;
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 0;
+  width: 69%;
   height: 100%;
   object-fit: cover;
   object-position: 40% 36%;
@@ -27,11 +32,12 @@
 
 .auth-scene::after {
   content: "";
+  z-index: 2;
   background: linear-gradient(180deg, rgb(0 0 0 / 68%), transparent 26%, transparent 44%, rgb(0 0 0 / 68%)),
               linear-gradient(90deg, rgb(0 0 0 / 22%), transparent 85%);
 }
 
-.auth-scene svg { z-index: 1; }
+.auth-scene svg { z-index: 3; }
 
 .auth-layout {
   flex: 1;
@@ -123,7 +129,7 @@
     padding: 2rem 1rem;
   }
   .auth-intro { display: none; }
-  .auth-scene img { width: 100%; object-position: 40% 46%; }
+  .auth-scene img { width: 100%; object-fit: cover; object-position: 40% 46%; }
   .auth-scene svg { opacity: .65; }
 }
 

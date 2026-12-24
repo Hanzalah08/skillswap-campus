@@ -224,7 +224,7 @@ router.post('/login', async (req, res) => {
     const updated = await User.findByIdAndUpdate(
       String(user._id),
       { isOnline: true, lastSeen: new Date() },
-      { new: true }
+      { returnDocument: 'after' }
     );
 
     const role = user.role === 'admin' ? 'admin' : 'student';

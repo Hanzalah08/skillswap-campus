@@ -152,7 +152,7 @@ router.patch('/:id/schedule', requireAuth, async (req: AuthenticatedRequest, res
         sessionMode: parsed.data.sessionMode,
         sessionLocation: parsed.data.sessionLocation,
       },
-      { new: true }
+      { returnDocument: 'after' }
     )
       .populate('sender', 'name avatarUrl department regNo avgRating isOnline')
       .populate('receiver', 'name avatarUrl department regNo avgRating isOnline');
@@ -223,7 +223,7 @@ router.patch('/:id/status', requireAuth, async (req: AuthenticatedRequest, res) 
     const updated = await ExchangeRequest.findByIdAndUpdate(
       String(existing._id),
       { status: nextStatus },
-      { new: true }
+      { returnDocument: 'after' }
     )
       .populate('sender', 'name avatarUrl department regNo avgRating isOnline')
       .populate('receiver', 'name avatarUrl department regNo avgRating isOnline');

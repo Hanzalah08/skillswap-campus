@@ -111,6 +111,34 @@ router.get('/messages/:partnerId', requireAuth, async (req: AuthenticatedRequest
   }
 });
 
+router.get('/messages/:messageId/file', requireAuth, async (req: AuthenticatedRequest, res) => {
+  try {
+    const message = await Message.findById(String(req.params.messageId)).select('+fileData');
+    const userId = req.user!.userId;
+    if (!message || message.messageType !== 'file' ||
+        String(message.sender) !== userId && String(message.receiver) !== userId) {
+      res.status(404).json({ error: 'File not found.' });
+      return;
+    }
+    const data = message.fileData;
+    if (data) {
+      res.type(message.fileMimeType || 'application/octet-stream');
+      res.setHeader('Content-Disposition', `attachment; filename*=UTF-8''${encodeURIComponent(message.fileName || 'download')}`);
+      res.send(data);
+      return;
+    }
+    const legacyPath = typeof message.fileUrl === 'string' && message.fileUrl.startsWith('/uploads/')
+      ? `${process.cwd()}${message.fileUrl}` : '';
+    if (legacyPath && fs.existsSync(legacyPath)) {
+      res.download(legacyPath, message.fileName || 'download');
+      return;
+    }
+    res.status(404).json({ error: 'This older attachment is no longer stored on the server.' });
+  } catch (err) {
+    res.status(500).json({ error: (err as Error).message });
+  }
+});
+
 const sendMessageSchema = z.object({
   receiverId: z.string().min(1),
   text: z.string().trim().min(1).max(2000),
@@ -271,7 +299,6 @@ router.post(
         return;
       }
 
-      const fileUrl = `/uploads/${req.file.filename}`;
       const safeName = req.file.originalname.replace(/[^\w.\- ()]/g, '_').slice(0, 100);
       const conversationId = [userId, receiverId].sort().join('_');
 
@@ -281,11 +308,16 @@ router.post(
         receiver: receiverId,
         text: caption || `Shared study file: ${safeName}`,
         messageType: 'file',
-        fileUrl,
+        fileUrl: '',
         fileName: safeName,
         fileSize: req.file.size,
+        fileData: fs.readFileSync(req.file.path),
+        fileMimeType: req.file.mimetype,
         readAt: null,
       });
+      created.fileUrl = `/api/messages/${created._id}/file`;
+      await created.save();
+      fs.unlink(req.file.path, () => {});
 
       const populated = await Message.findById(String(created._id))
         .populate('sender', 'name avatarUrl department regNo')

@@ -39,7 +39,7 @@ router.patch('/:id/read', requireAuth, async (req: AuthenticatedRequest, res) =>
     const updated = await Notification.findByIdAndUpdate(
       String(req.params.id),
       { isRead: true },
-      { new: true }
+      { returnDocument: 'after' }
     );
     res.json({ notification: updated });
   } catch (err) {

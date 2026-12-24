@@ -48,23 +48,18 @@ export function computeBalancedMatchScore(
   const overlaps = lm + tm;
   const ratio = (matches: number, total: number): number =>
     total > 0 ? Math.min(1, Math.max(0, matches / total)) : 0;
-  const ratioScore = Math.round(((ratio(lm, lt) + ratio(tm, tt)) / 2) * 100);
-  const depthBonus = Math.min(15, overlaps * 3);
-  const clamp = (value: number, min: number, max: number): number =>
-    Math.min(max, Math.max(min, value));
+  const learnCoverage = ratio(lm, lt);
+  const teachCoverage = ratio(tm, tt);
 
   if (overlaps === 0) {
     return { score: sameDept ? 28 : 15, isPerfectSwap: false };
   }
-  if (lm > 0 && tm > 0) {
-    return {
-      score: clamp(Math.round(55 + ratioScore * 0.3 + depthBonus), 55, 99),
-      isPerfectSwap: true,
-    };
-  }
+  // The score is the average share of each person's requested skills covered.
+  // Reciprocal overlap alone is not a perfect swap if most skills remain unmatched.
+  const score = Math.round(((learnCoverage + teachCoverage) / 2) * 100);
   return {
-    score: clamp(Math.round(30 + ratioScore * 0.4 + depthBonus), 30, 79),
-    isPerfectSwap: false,
+    score,
+    isPerfectSwap: learnCoverage === 1 && teachCoverage === 1,
   };
 }
 

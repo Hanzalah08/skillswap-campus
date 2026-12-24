@@ -311,6 +311,7 @@ export default function AuthPage() {
     setErrorMsg('');
     setShowResetAction(false);
     setOauthLoading(provider);
+    sessionStorage.setItem('skillswap_tab_session', 'active');
 
     try {
       const response = await fetch(`/api/auth/oauth/${provider}/url`, {
@@ -612,7 +613,7 @@ export default function AuthPage() {
       <div aria-hidden="true" className="auth-scene">
         <img src="/assets/images/student-library.jpeg" alt="" fetchPriority="high" />
         <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-          <path d="M62.9 0 C54 27 49 62 47 100 H100 V0 Z" fill="currentColor" />
+          <path d="M68 0 C63 25 58 63 53 100 H100 V0 Z" fill="currentColor" />
         </svg>
       </div>
       <div className="relative flex min-h-dvh flex-col">

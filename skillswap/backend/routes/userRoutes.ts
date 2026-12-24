@@ -284,7 +284,7 @@ router.put('/me', requireAuth, async (req: AuthenticatedRequest, res) => {
       updates.skillsToLearn = cleanStringArray(skillFields.skillsToLearn);
     }
 
-    const updated = await User.findByIdAndUpdate(req.user!.userId, updates, { new: true }).select(
+    const updated = await User.findByIdAndUpdate(req.user!.userId, updates, { returnDocument: 'after' }).select(
       '-passwordHash'
     );
 
@@ -377,7 +377,7 @@ router.post(
       const updated = await User.findByIdAndUpdate(
         req.user!.userId,
         { avatarUrl },
-        { new: true }
+        { returnDocument: 'after' }
       ).select('-passwordHash');
       if (!updated) {
         safeDeleteUpload(avatarUrl);

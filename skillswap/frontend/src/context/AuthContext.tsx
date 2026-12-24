@@ -31,6 +31,7 @@ interface AuthContextValue {
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
+const TAB_SESSION_KEY = 'skillswap_tab_session';
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -50,6 +51,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setAuthToken(nextToken);
     setToken(nextToken);
     setUser(nextUser ? normalizeUserFields(nextUser) : null);
+    if (nextToken) sessionStorage.setItem(TAB_SESSION_KEY, 'active');
+    else sessionStorage.removeItem(TAB_SESSION_KEY);
   }, []);
 
   const refreshUser = useCallback(async (): Promise<User | null> => {
@@ -68,6 +71,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     let mounted = true;
     (async () => {
       try {
+        if (!sessionStorage.getItem(TAB_SESSION_KEY)) {
+          await api.post('/auth/logout').catch(() => undefined);
+          if (mounted) applySession(null, null);
+          return;
+        }
         const { data } = await api.get<{ token: string; user: User }>('/auth/me');
         if (mounted) applySession(data.token, normalizeUserFields(data.user));
       } catch {
@@ -80,6 +88,30 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       mounted = false;
     };
   }, [applySession]);
+
+  useEffect(() => {
+    if (!user) return;
+
+    let timeoutId = 0;
+    const endIdleSession = () => {
+      void api.post('/auth/logout').catch(() => undefined).finally(() => {
+        setShowAvatarPrompt(false);
+        applySession(null, null);
+      });
+    };
+    const resetIdleTimer = () => {
+      window.clearTimeout(timeoutId);
+      timeoutId = window.setTimeout(endIdleSession, 3 * 60 * 1000);
+    };
+    const activityEvents: Array<keyof WindowEventMap> = ['pointerdown', 'keydown', 'mousemove', 'scroll', 'touchstart'];
+
+    activityEvents.forEach((eventName) => window.addEventListener(eventName, resetIdleTimer, { passive: true }));
+    resetIdleTimer();
+    return () => {
+      window.clearTimeout(timeoutId);
+      activityEvents.forEach((eventName) => window.removeEventListener(eventName, resetIdleTimer));
+    };
+  }, [user, applySession]);
 
   const login = async (email: string, password: string): Promise<User> => {
     const { data } = await api.post<{ token: string; user: User }>('/auth/login', {

@@ -30,17 +30,17 @@ export async function connectDB(): Promise<{ mode: 'mongodb' | 'local' }> {
 
   try {
     await mongoose.connect(rawUri, {
-      serverSelectionTimeoutMS: 6000,
+      serverSelectionTimeoutMS: 15000,
     });
     mongoConnected = true;
     console.log('[SkillSwap DB] Connected to MongoDB Atlas.');
     return { mode: 'mongodb' };
   } catch (err) {
     mongoConnected = false;
-    console.log(
-      '[SkillSwap DB] Using persistent local store (.data/skillswap-db.json):',
-      (err as Error).message
-    );
+    const error = err as Error & { code?: string; cause?: Error };
+    console.error('[SkillSwap DB] MongoDB connection failed; using persistent local store (.data/skillswap-db.json).');
+    console.error(`[SkillSwap DB] ${error.name}${error.code ? ` (${error.code})` : ''}: ${error.message}`);
+    if (error.cause?.message) console.error(`[SkillSwap DB] Cause: ${error.cause.message}`);
     return { mode: 'local' };
   }
 }

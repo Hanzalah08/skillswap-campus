@@ -1,4 +1,3 @@
-import { uniqueSkills } from '../../shared/skills.ts';
 
 export function escapeRegex(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

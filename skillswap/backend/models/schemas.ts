@@ -83,6 +83,8 @@ const messageSchema = new Schema(
     fileUrl: { type: String, default: '' },
     fileName: { type: String, default: '' },
     fileSize: { type: Number, default: 0 },
+    fileData: { type: Buffer, default: undefined, select: false },
+    fileMimeType: { type: String, default: '' },
     callInfo: {
       callType: { type: String, enum: ['audio', 'video'], default: 'audio' },
       status: { type: String, enum: ['completed', 'missed', 'declined'], default: 'completed' },

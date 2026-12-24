@@ -38,7 +38,6 @@ export function setSessionCookie(req: Request, res: Response, token: string): vo
     `skillswap_session=${encodeURIComponent(token)}`,
     'Path=/',
     'HttpOnly',
-    `Max-Age=${7 * 24 * 60 * 60}`,
   ];
   if (isHttps) {
     parts.push('Secure', 'SameSite=None');
